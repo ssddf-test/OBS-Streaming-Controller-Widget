@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OBS配信制御</title>
+    <style>
+        body { 
+            background-color: #141517 !important; /* OBSのダークテーマに近い色 */
+            margin: 0; 
+            overflow: hidden; 
+        }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="obs-controller">
+        <h3>
+            <span id="obs-status"></span>
+            OBS配信制御
+            </h3>
+
+        <div id="settings-panel">
+            <div class="section">
+                <div class="section-title">OBS接続設定</div>
+                <input type="text" id="ws-url" placeholder="ws://127.0.0.1:4455" />
+                <select id="auth-select">
+                    <option value="false">認証なし</option>
+                    <option value="true">認証あり</option>
+                </select>
+                <input type="password" id="ws-password" placeholder="パスワード" style="display: none;" />
+            </div>
+
+            <div class="section">
+                <div class="section-title">配信プロトコル</div>
+                <button id="protocol-toggle-btn">RTMP</button>
+
+                <div id="rtmp-settings" class="stream-settings">
+                    <input type="text" id="rtmp-url" placeholder="RTMP URL (rtmp://...)" disabled />
+                    <input type="password" id="rtmp-key" placeholder="ストリームキー" disabled />
+                </div>
+
+                <div id="whip-settings" class="stream-settings">
+                    <input type="text" id="whip-url" placeholder="WHIP URL (https://...)" disabled />
+                    <input type="password" id="whip-bearer" placeholder="Bearer Token (オプション)" disabled />
+                </div>
+            </div>
+        </div>
+
+        <button id="connect-btn" class="obs-btn">OBS接続</button>
+        <button id="toggle-btn" class="obs-btn" disabled>配信開始</button>
+        <div class="stream-time hidden" id="stream-time">00:00:00</div>
+
+        </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="js/control.js"></script>
+
+</body>
+</html>

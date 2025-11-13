@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OBS配信コントローラー 利用ガイド</title>
+<style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.6; 
+            padding: 20px; 
+            background-color: #141517; /* OBSテーマに合わせる */
+            color: #ccc;
+        }
+        h1, h2, h3 { 
+            color: #3498db; 
+            border-bottom: 2px solid #2980b9; 
+            padding-bottom: 5px;
+            margin-top: 25px;
+        }
+        code { 
+            background-color: #2a2a2a; 
+            color: #fff; 
+            padding: 2px 4px; 
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+        ul, ol { 
+            margin-left: 20px; 
+            padding-left: 0;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .note {
+            background-color: #34495e;
+            padding: 10px;
+            border-left: 5px solid #2ecc71;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .code-block {
+            background-color: #1e1e1e;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            color: #f0f0f0;
+            font-family: monospace;
+            white-space: pre;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #2c3e50;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<h1>OBS配信コントローラー 利用ガイド</h1>
+<div class="note">
+        本コントローラーは、OBSの**カスタムブラウザドック**内で動作するように最適化された配信制御ウィジェットです。OBSの画面とシームレスに連携し、配信の開始・停止を簡単に行えます。
+    </div>
+<h2>1. OBSカスタムブラウザドックの設定</h2>
+<p>コントローラーと配信サイトをOBS上に登録し、配信環境を構築します。</p>
+<ol>
+<li>OBSを起動します。</li>
+<li>メニューバーの **[ドック]** &gt; **[カスタムブラウザドック...]** を開きます。 </li>
+</ol>
+<h3>1-1. 配信サイトの登録 (推奨)</h3>
+<p>配信プラットフォームをOBS上に表示するためのものです。</p>
+<ul>
+<li><strong>ドック名:</strong> <code>[配信サイト名] ダッシュボード</code> (例: YouTube ダッシュボード)</li>
+<li><strong>URL:</strong> <code>[配信サイトのダッシュボードURL]</code> (例: <code>https://studio.youtube.com/</code> または <code>https://twitch.tv/dashboard</code>)</li>
+</ul>
+<h3>1-2. OBSコントローラーの登録</h3>
+<p>配布ファイルを使用して、配信制御ウィジェットをOBSドックとして登録します。</p>
+<ul>
+<li><strong>ドック名:</strong> <code>OBS制御</code></li>
+<li><strong>URL:</strong> <code>file:///C:/path/to/your/control.html</code>
+<p><strong>注意:</strong> 上記のパスは例です。配布されたファイルの中にある **<code>control.html</code>** のフルパスに置き換えてください。
+            Windowsの場合、エクスプローラーで <code>control.html</code> を右クリックし、「コピー」すると便利です。</p>
+</li>
+</ul>
+<p>登録後、ドックを希望の位置（OBSの画面端など）にドラッグして配置します。</p>
+<h2>2. OBS制御の設定項目</h2>
+<p>コントローラーの各設定項目について説明します。設定はブラウザの <code>localStorage</code> に自動で保存されます。</p>
+<table>
+<thead>
+<tr>
+<th>セクション/項目</th>
+<th>機能</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="3"><strong>OBS接続設定</strong></td>
+</tr>
+<tr>
+<td><strong>WebSocket URL</strong></td>
+<td>OBSとの接続先</td>
+<td>OBS Studio 28以降のデフォルトは <code>ws://127.0.0.1:4455</code> です。変更がない限りこのまま使用します。</td>
+</tr>
+<tr>
+<td><strong>認証なし/認証あり</strong></td>
+<td>接続時の認証方式</td>
+<td>OBSのWebSocket設定でパスワードを設定している場合は <strong>認証あり</strong> を選択し、パスワードを入力してください。</td>
+</tr>
+<tr>
+<td><strong>パスワード</strong></td>
+<td>認証パスワード</td>
+<td>「認証あり」を選択した場合に、OBSで設定したパスワードを入力します。</td>
+</tr>
+<tr>
+<td colspan="3"><strong>配信プロトコル</strong></td>
+</tr>
+<tr>
+<td><strong>プロトコル切り替えボタン</strong></td>
+<td>RTMPとWHIPの切り替え</td>
+<td>クリックするたびに **RTMP** と **WHIP** の設定入力欄が切り替わります。</td>
+</tr>
+<tr>
+<td colspan="3"><strong>RTMP設定</strong></td>
+</tr>
+<tr>
+<td><strong>RTMP URL</strong></td>
+<td>配信サーバーのURL</td>
+<td>配信プラットフォームから提供される <code>rtmp://...</code> から始まるURLを入力します。</td>
+</tr>
+<tr>
+<td><strong>ストリームキー</strong></td>
+<td>配信認証キー</td>
+<td>配信プラットフォームから提供されるストリームキーを入力します。</td>
+</tr>
+<tr>
+<td colspan="3"><strong>WHIP設定</strong></td>
+</tr>
+<tr>
+<td><strong>WHIP URL</strong></td>
+<td>WHIPサーバーのURL</td>
+<td>WHIP配信サービスから提供される <code>https://...</code> から始まるURLを入力します。</td>
+</tr>
+<tr>
+<td><strong>Bearer Token</strong></td>
+<td>認証トークン (オプション)</td>
+<td>WHIPサーバーが認証を要求する場合に指定するトークンを入力します。</td>
+</tr>
+<tr>
+<td colspan="3"><strong>操作ボタン</strong></td>
+</tr>
+<tr>
+<td><strong>OBS接続</strong></td>
+<td>WebSocket接続/切断</td>
+<td>OBSとのWebSocket接続を開始・停止します。接続が成功すると、ボタンが緑色 (Connected) に変わります。</td>
+</tr>
+<tr>
+<td><strong>配信開始/配信停止</strong></td>
+<td>ストリーム制御</td>
+<td>OBSに配信開始/停止を指示します。プロトコル設定が完了し、OBSに接続している場合のみ有効になります。</td>
+</tr>
+</tbody>
+</table>
+
+<h2>3. 実際の使用方法</h2>
+<p>以下の手順に従って、実際に配信を開始・停止します。</p>
+<ol>
+<li>配信サイト（例: YouTube、Twitch、17LIVEなど）で配信設定を開きます。</li>
+<li>配信サイトが表示する <strong>配信URL</strong> と <strong>ストリームキー</strong> をコピーします。</li>
+<li>OBSコントローラーの <strong>RTMP設定</strong> 欄に、それぞれ貼り付けます。</li>
+<li>配信サイト側で「配信開始」ボタンを押します。</li>
+<li>次に、OBSコントローラー（制御側）で「配信開始」ボタンを押します。</li>
+<li>配信を終了する場合は、まず配信サイト側で「配信停止」し、その後OBSコントローラー側でも「停止」ボタンを押します。</li>
+</ol>
+<div class="note">
+    ⚠️ <strong>注意:</strong><br/>
+    配信サイトとOBSの両方を同期して操作することで、映像の途切れや接続エラーを防ぐことができます。<br/>
+    先に配信サイトを開始してからOBSを開始するのが推奨です。
+</div>
+</body>
+</html>

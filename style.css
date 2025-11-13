@@ -1,0 +1,264 @@
+#obs-controller {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #1e1e1e; 
+    color: white;
+    padding: 15px;
+    z-index: 999999;
+    /* OBSドックに合わせて角をシャープに */
+    border-radius: 4px; 
+    font-family: 'Segoe UI', Arial, sans-serif;
+    width: 280px;
+    
+    /* OBSドックに馴染ませるため、影を削除し、ボーダーを控えめに変更 */
+    box-shadow: none; 
+    border: 1px solid #333; 
+    
+    left: auto;
+}
+
+#obs-controller.dragging {
+    opacity: 0.8;
+    cursor: grabbing !important;
+}
+
+/* 最小化機能オミットにより以下のCSSを削除:
+#obs-controller.minimized {
+    width: auto;
+    min-width: 140px;
+}
+#obs-controller.minimized #settings-panel {
+    display: none;
+}
+*/
+
+#obs-controller h3 {
+    margin: 0 0 10px 0;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: move;
+    user-select: none;
+}
+
+#obs-controller input,
+#obs-controller select,
+#obs-controller button {
+    cursor: default;
+}
+
+#obs-status {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #666;
+    display: inline-block;
+    transition: all 0.3s;
+}
+
+#obs-status.connected {
+    background: #0f0;
+    box-shadow: 0 0 10px #0f0;
+}
+
+#obs-status.streaming {
+    animation: streamBlink 1s infinite;
+}
+
+@keyframes streamBlink {
+    0%, 100% {
+        background: #00d4ff;
+        box-shadow: 0 0 10px #00d4ff;
+    }
+    50% {
+        background: #0f0;
+        box-shadow: 0 0 10px #0f0;
+    }
+}
+
+.stream-time {
+    font-size: 12px;
+    color: #00d4ff;
+    font-weight: bold;
+    margin-top: 5px;
+    text-align: center;
+    font-family: 'Courier New', monospace;
+}
+
+.stream-time.hidden {
+    display: none;
+}
+
+/* 最小化ボタンのスタイルを削除:
+#minimize-btn {
+    background: transparent;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 0;
+    margin-left: auto;
+    width: 20px;
+    height: 20px;
+    line-height: 1;
+}
+
+#minimize-btn:hover {
+    color: #fff;
+}
+*/
+
+.section {
+    border-top: 1px solid #444;
+    margin-top: 12px;
+    padding-top: 12px;
+}
+
+.section-title {
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #aaa;
+}
+
+#obs-controller input,
+#obs-controller select {
+    width: 100%;
+    margin: 5px 0;
+    padding: 8px;
+    box-sizing: border-box;
+    /* OBS入力フィールドの色に調整 */
+    background: #2a2a2a; 
+    color: white;
+    border: 1px solid #555;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+#obs-controller input:disabled {
+    background: #1a1a1a;
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#obs-controller input:focus,
+#obs-controller select:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+.obs-btn {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+#connect-btn {
+    background: #3498db;
+    color: white;
+}
+
+#connect-btn:hover {
+    background: #2980b9;
+}
+
+#connect-btn.connected {
+    background: #2ecc71;
+}
+
+#connect-btn.connected:hover {
+    background: #27ae60;
+}
+
+#toggle-btn {
+    background: #2ecc71;
+    color: white;
+}
+
+#toggle-btn:hover:not(:disabled) {
+    opacity: 0.8;
+}
+
+#toggle-btn:disabled {
+    background: #555;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+#toggle-btn.streaming {
+    background: #00d4ff;
+    color: #000;
+}
+
+#protocol-toggle-btn {
+    background: #3498db;
+    color: white;
+    padding: 8px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+#protocol-toggle-btn:hover:not(:disabled) {
+    opacity: 0.8;
+}
+
+#protocol-toggle-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#protocol-toggle-btn.whip {
+    background: #9b59b6;
+}
+
+.stream-settings {
+    display: none;
+}
+
+.stream-settings.active {
+    display: block;
+}
+
+/* 最小化機能オミットにより以下のCSSを削除:
+.mini-controls {
+    display: none;
+}
+
+#obs-controller.minimized .mini-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-direction: column;
+}
+
+#obs-controller.minimized #toggle-btn {
+    padding: 8px;
+    font-size: 12px;
+    margin: 0;
+}
+
+#mini-stream-time {
+    font-size: 11px;
+    color: #00d4ff;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+}
+
+#mini-stream-time.hidden {
+    display: none;
+}
+*/
