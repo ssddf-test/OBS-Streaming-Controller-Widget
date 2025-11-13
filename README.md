@@ -4,7 +4,7 @@ OBS Studioのカスタムブラウザドックとして動作する、配信開�
 
 ## ✨ 特徴
 
-* [cite_start]**OBS WebSocket v5 対応:** OBS Studio v28以降のWebSocketプロトコルを使用して、OBSの配信を直接制御します [cite: 1]。
+* **OBS WebSocket v5 対応:** OBS Studio v28以降のWebSocketプロトコルを使用して、OBSの配信を直接制御します。
 * **プロトコル切替:** RTMP (rtmp://...) および WHIP (WebRTC-HTTP Ingestion Protocol, https://...) の両方の配信設定に対応し、ワンクリックで切り替え可能です。
 * **簡単制御:** 接続後、ボタン一つで配信の開始・停止をOBSに指示できます。
 * **認証オプション:** パスワードを使用したWebSocket接続認証の有無を選択できます。
